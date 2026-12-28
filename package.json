@@ -1,0 +1,1 @@
+{"description":"Laboratório de máquina de estados de pedido: tabela de transições, guardas de dados e histórico completo.","name":"order-state-machine-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
