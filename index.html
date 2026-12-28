@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Máquina de Estados de Pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração interativa</span>
+    <h1>Laboratório de Máquina de Estados de Pedido</h1>
+    <p class="sub">Um pedido só aceita os eventos previstos para o estado atual: não dá para despachar antes de pagar, nem cancelar depois de enviado. A tabela de transições fica em um lugar só, as guardas conferem os dados antes de cada mudança e toda transição aceita entra no histórico. Tente os eventos fora de ordem para ver a recusa com a lista do que seria aceito.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="balde-linha">
+      <div>
+        <span class="rotulo">Pedido PED-1001, total de R$ 249,90</span>
+        <span class="selo baixa" id="estado"><span class="ponto"></span> aguardando pagamento</span>
+      </div>
+      <div>
+        <span class="rotulo">Eventos aceitos agora</span>
+        <span class="score" id="permitidos">confirmar pagamento, cancelar, expirar pagamento</span>
+      </div>
+    </div>
+    <div class="estados" id="estados" aria-label="Estados do pedido"></div>
+    <div class="campos">
+      <label>Valor pago (R$)
+        <input id="valor" type="number" min="0" step="0.01" value="249.90">
+      </label>
+      <label>Código de rastreio
+        <input id="rastreio" type="text" value="BR123456789">
+      </label>
+    </div>
+    <div class="acoes" id="acoes"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Uma tabela decide</h2>
+      <p>Todas as transições permitidas ficam em uma tabela única. Evento fora dela é recusado com a lista do que o estado atual aceita, sem espalhar verificações pelo código.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Guardas conferem os dados</h2>
+      <p>Confirmar pagamento exige valor maior ou igual ao total, despachar exige código de rastreio e reembolso exige motivo. Se a guarda recusa, o pedido fica exatamente como estava.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Histórico completo</h2>
+      <p>Cada transição aceita registra evento, estado de origem e destino, instante e quem fez. Cancelar depois do pagamento vira reembolso, porque o dinheiro precisa voltar.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes em
+    <a href="https://github.com/LowM1nt/order-state-machine-lab">github.com/LowM1nt/order-state-machine-lab</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
